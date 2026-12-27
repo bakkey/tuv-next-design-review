@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TÜV Next · Client portal and auditor wireframes</title>
+  <style>
+
+
+    :root{--blue:#001ed2;--ink:#00003c;--paper:#f5f7fb;--white:#fff;--line:#dce1ee;--muted:#4b5168;--border:#687188;--accent:#00ebc8;--selected:#ecf0ff;--success:#006443;--success-bg:#e8f6ef;--warn:#754500;--warn-bg:#fff3d6;--error:#a0182a;--error-bg:#fdecef;font-family:system-ui,system-ui,sans-serif;font-size:14px;line-height:1.45;color:var(--ink)}
+    *{box-sizing:border-box}body{margin:0;background:#e9edf7}h1,h2,h3,p{margin:0}h1{font-size:34px;line-height:1.2;letter-spacing:-.025em}h2{font-size:21px;line-height:1.3}h3{font-size:16px}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}button:disabled{cursor:default;background:var(--paper);color:var(--muted);border-color:var(--line)}[hidden]{display:none!important}
+    .board{width:2440px;padding:36px 40px 44px}.board-heading{display:flex;align-items:center;gap:16px;margin-bottom:32px}.board-heading i{width:8px;height:45px;background:var(--accent);display:block}.board-heading p{color:var(--muted);margin-top:5px}.screen-grid{display:grid;grid-template-columns:repeat(2,1160px);gap:26px 32px}.artboard-label{font-size:15px;font-weight:750;margin-bottom:9px;display:flex;align-items:center;gap:10px}.artboard-label span{font-size:12px;color:var(--blue);font-weight:700}.board.mobile-board{width:1780px}.mobile-grid{display:grid;grid-template-columns:repeat(4,393px);gap:24px}
+    .portal{width:1160px;height:668px;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;position:relative}.masthead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 24px;background:var(--white);height:62px;min-height:62px;border-bottom:1px solid var(--line)}.masthead strong{font-size:15px}.brand{display:flex;align-items:center;gap:15px}.quality-logo{display:block;width:74px;height:38px;object-fit:contain}.wordmark{width:90px;height:24px;object-fit:contain}.mast-meta{color:var(--muted);font-size:13px}.content{display:grid;grid-template-columns:184px minmax(0,1fr);flex:1;min-height:0}.rail{border-right:1px solid var(--line);background:var(--white);padding:23px 12px}.rail-title{margin:0 8px 10px;color:var(--muted);font-size:11px;font-weight:650;letter-spacing:.055em}.rail-item{display:block;font-weight:650;padding:11px 10px;margin:2px 0;border-radius:5px;color:var(--muted)}.rail-item.active{color:var(--blue);background:var(--selected);border-left:3px solid var(--blue);padding-left:7px}.main{padding:24px;min-width:0;position:relative}.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:13px}.header-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.heading-copy{margin-top:7px;color:var(--muted)}.scope-panel{position:relative;display:flex;align-items:end;gap:13px;padding:16px;background:var(--white);border:1px solid var(--line);border-radius:8px;margin:20px 0 16px;z-index:2}.scope-panel .control-wrap{position:relative;min-width:206px}.scope-panel label,.scope-panel .field-label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}.select-control,.input-look{min-height:43px;border:1px solid var(--border);border-radius:5px;background:var(--white);color:var(--ink);padding:8px 11px;display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;text-align:left}.select-control.is-open{border-color:var(--blue);outline:2px solid #aeb8ff;outline-offset:-2px}.input-look{min-width:210px;justify-content:flex-start;color:var(--muted);font-size:13px}
+    .button{border:1px solid var(--blue);border-radius:5px;padding:10px 13px;background:var(--blue);color:var(--white);font-weight:700;min-height:42px;text-align:center;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}.button.outline{background:var(--white);color:var(--blue);border-color:var(--border)}.button.link{border-color:transparent;background:transparent;color:var(--blue);min-height:36px;padding:6px 2px;text-align:left}.button.small{min-height:36px;padding:6px 10px;font-size:13px}.button.active{background:var(--selected);color:var(--blue)}.chip{display:inline-flex;border-radius:4px;padding:4px 7px;background:var(--selected);color:#222780;font-size:11px;font-weight:700;line-height:1.25;white-space:nowrap}.chip.success{color:var(--success);background:var(--success-bg)}.chip.warn{color:var(--warn);background:var(--warn-bg)}.chip.error{color:var(--error);background:var(--error-bg)}
+    .filters-summary{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:12px;margin:0 0 10px}.panel{background:var(--white);border:1px solid var(--line);border-radius:8px}.panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 16px}.panel-top p{font-size:13px;color:var(--muted);margin-top:3px}.reports{width:100%;border-collapse:collapse;text-align:left}.reports th{font-size:12px;background:var(--paper);color:var(--muted);padding:10px 13px}.reports td{border-top:1px solid var(--line);padding:12px 13px;font-size:13px;white-space:nowrap}.reports td:first-child{white-space:normal;width:31%}.report-name{font-weight:700;display:block}.report-meta{display:block;color:var(--muted);font-size:12px;margin-top:3px}.table-foot{padding:12px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.dropdown{position:absolute;top:calc(100% + 5px);left:0;z-index:4;width:300px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--white);box-shadow:0 8px 18px #12183d24}.dropdown h3{font-size:12px;margin:5px 8px 6px;color:var(--muted)}.option{border:0;text-align:left;background:var(--white);color:var(--ink);width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 8px;border-radius:4px;font-weight:550}.option.current{background:var(--selected);color:var(--blue)}.option small{color:var(--muted)}.report-view{display:grid;grid-template-columns:minmax(0,1fr) 242px;gap:16px;margin-top:14px}.pdf-paper{padding:19px 23px;background:var(--white);border:1px solid var(--line);border-radius:6px;min-height:297px;display:flex;flex-direction:column;gap:10px}.pdf-paper h2{font-size:23px}.pdf-paper .pdf-title{border-bottom:1px solid var(--line);padding:8px 0 13px}.pdf-paper .pdf-title p{color:var(--muted);padding-top:4px;font-size:12px}.pdf-paper h3{font-size:15px;margin-top:2px}.pdf-paper .page-count{color:var(--muted);font-size:12px;margin-top:auto;text-align:right}.details{padding:16px;align-self:start}.details dl{margin:12px 0 0}.details dt{font-size:12px;color:var(--muted);margin-top:9px}.details dd{font-weight:700;margin:2px 0 0}.banner{padding:10px 13px;margin:12px 0 0;border-radius:5px;font-size:13px;color:var(--success);background:var(--success-bg)}.banner strong{display:block}.download-note{font-size:12px;color:var(--muted)}
+    .phone{background:var(--white);width:393px;height:820px;border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column}.statusbar{min-height:32px;padding:5px 20px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:750}.statusbar .status-sim{font-size:11px;letter-spacing:.035em;color:var(--muted)}.phone-toolbar{padding:8px 16px;min-height:52px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.phone-toolbar button{background:none;color:var(--blue);border:0;padding:8px 0;font-weight:700}.phone-content{padding:15px;display:flex;flex-direction:column;gap:12px;background:var(--paper);flex:1;overflow:auto}.phone h1{font-size:26px}.field-context{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}.phone-intro{font-size:13px;color:var(--muted);margin-top:4px}.mobile-card{padding:13px;border:1px solid var(--line);border-radius:8px;background:var(--white);display:flex;flex-direction:column;gap:8px}.mobile-card p{font-size:13px;color:var(--muted)}.phone.android .mobile-card{border-radius:10px}.phone.ios .mobile-card{border-radius:12px}.progress-track{height:6px;background:var(--line);border-radius:999px;overflow:hidden}.progress-track span{display:block;width:67%;height:100%;background:var(--blue)}.mobile-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.continued{font-size:12px;color:var(--muted)}.mobile-row strong{font-size:14px}.mobile-card .item-row{padding:8px 0;border-top:1px solid var(--line)}.resume-card{background:var(--selected);border-color:#c5cffc}.phone-note{font-size:12px;color:var(--muted)}.phone-button-bar{display:grid;gap:8px;padding:12px 15px;background:var(--white);border-top:1px solid var(--line)}.phone-button-bar .button{min-height:48px}.phone.ios .phone-button-bar .button{border-radius:9px}.mobile-card .retry-button{align-self:flex-start;min-height:44px}.error-card{background:var(--error-bg);border-color:transparent;color:var(--error)}.error-card p{color:var(--error)}.phone-nav{display:flex;justify-content:space-between;gap:10px}.phone-nav .button{flex:1}
+    .preview-container{padding:20px 20px 34px;max-width:1202px;margin:auto}.preview-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.preview-tools h1{font-size:23px}.preview-tools a{color:var(--blue)}.preview-tabs{display:flex;gap:6px;flex-wrap:wrap}.preview-tools .button{font-size:13px;padding:5px 9px;min-height:35px}.preview-container .portal{width:100%;height:auto;min-height:668px}.preview-container .phone{margin:0 auto;max-width:100%}.note{text-align:center;font-size:12px;color:var(--muted);margin:12px 0}.preview-container .mobile-rail{display:none}
+    .board .portal[data-period-picker]{height:736px}
+    @media(max-width:800px){.preview-container .content{grid-template-columns:1fr}.preview-container .rail{display:none}.preview-container .main{padding:15px}.preview-container .scope-panel{flex-wrap:wrap}.preview-container .scope-panel .control-wrap{flex:1 1 185px}.preview-container .report-view{grid-template-columns:1fr}.preview-container .table-scroll{overflow-x:auto}.preview-container .reports td:first-child{min-width:180px}.preview-container .mast-meta{display:none}}
+    @media(max-width:490px){.preview-container{padding:9px}.preview-container .header-row{align-items:flex-start;flex-wrap:wrap}.preview-container .scope-panel{align-items:stretch}.preview-container .scope-panel .control-wrap,.preview-container .input-look{min-width:0}.preview-container .dropdown{width:min(270px,100%)}.preview-container .portal{min-height:610px}.preview-container .masthead{padding-inline:12px}.preview-container .masthead strong{font-size:14px}h1{font-size:27px}}
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+
+
+    const siteA = 'Site A · Building 02';
+    const siteB = 'Site B · Logistics Centre';
+    const freshPeriod = 'Last 12 months';
+    const pickedPeriod = '1 Oct – 31 Dec 2026';
+    const app = document.getElementById('app');
+    const options = new URLSearchParams(location.search);
+    const boardType = options.get('board');
+    const state = { view: ['Android','iOS'].includes(options.get('view')) ? options.get('view') : 'portal', site: siteB, period: freshPeriod, panel: '', report: false, download: false, mobile: 'browse', retry: false };
+    const published = [
+      { site: siteA, title: 'Electrical installation inspection', ref: 'EL-0248', type: 'Electrical', date: '4 Dec 2026', rev: '02', quarter: true, download: true },
+      { site: siteA, title: 'Lifting equipment inspection', ref: 'LE-0216', type: 'Lifting equipment', date: '19 Oct 2026', rev: '01', quarter: true, download: false },
+      { site: siteA, title: 'Fire safety inspection', ref: 'FS-0127', type: 'Fire safety', date: '17 Jul 2026', rev: '01', quarter: false, download: false },
+      { site: siteB, title: 'Lifting equipment inspection', ref: 'LE-0201', type: 'Lifting equipment', date: '22 Nov 2026', rev: '01', quarter: true, download: true },
+      { site: siteB, title: 'Warehouse safety inspection', ref: 'WS-0164', type: 'Warehouse safety', date: '14 Sep 2026', rev: '02', quarter: false, download: false },
+    ];
+    function btn(label, action, theme = '', extra = '') { return `<button type="button" class="button ${theme}" ${action ? `data-action="${action}"` : ''} ${extra}>${label}</button>`; }
+    function chip(label, tone = '') { return `<span class="chip ${tone}">${label}</span>`; }
+
+    function header() { return `<header class="masthead"><div class="brand"><span style="font-weight:750;font-size:13px;letter-spacing:.02em">TÜV Next</span><strong>Client portal</strong></div><span class="mast-meta">Facilities client · Example account</span></header>`; }
+    function sidebar() { return `<aside class="rail"><div class="rail-title">CLIENT WORKSPACE</div><span class="rail-item">Overview</span><span class="rail-item active">Published reports</span><span class="rail-item">Service requests</span></aside>`; }
+    function select(label, value, key, shown, choices) {
+      return `<div class="control-wrap"><span class="field-label">${label}</span><button type="button" class="select-control ${shown?'is-open':''}" data-action="${key}" aria-expanded="${shown}"><span>${value}</span><span aria-hidden="true">⌄</span></button>${shown?`<div class="dropdown"><h3>${label==='Site'?'Sites available to you':'Filter by issue date'}</h3>${choices.map(([choice,action])=>`<button type="button" class="option ${choice===value?'current':''}" data-action="${action}"><span>${choice}</span>${choice===value?'<small>Selected</small>':''}</button>`).join('')}</div>`:''}</div>`;
+    }
+    function reportList(site, period, panel) {
+      const reports = published.filter(report => report.site === site && (period !== pickedPeriod || report.quarter));
+      const rows = reports.map(report=>`<tr><td><span class="report-name">${report.title}</span><span class="report-meta">${report.ref}</span></td><td>${report.type}</td><td>${report.date}</td><td>${report.rev}</td><td>${chip('Published','success')}</td><td>${btn('Open report',report.ref==='EL-0248'?'report':'report-'+report.ref,'link')}</td></tr>`).join('');
+      return `<div class="breadcrumb">Client portal / Published reports</div><h1>Published reports</h1><p class="heading-copy">Find issued reports for your selected site and reporting period.</p><div class="scope-panel">${select('Site',site,'sites',panel==='sites',[[siteB,'site-b'],[siteA,'site-a']])}${select('Period',period,'periods',panel==='periods',[[freshPeriod,'period-all'],[pickedPeriod,'period-quarter']])}</div><div class="filters-summary">Selected site <strong>${site}</strong><span>·</span> Issue date <strong>${period}</strong></div><section class="panel"><header class="panel-top"><div><h2>Report library</h2><p>${reports.length} published reports in this selection</p></div></header><div class="table-scroll"><table class="reports"><thead><tr><th>Report</th><th>Service</th><th>Issue date</th><th>Revision</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table></div><div class="table-foot">${reports.length} results · Most recently issued first</div></section>`;
+    }
+    function viewer(report, downloaded) {
+      const filename = `${report.ref}_Rev${report.rev}.pdf`;
+      return `<div class="breadcrumb">Client portal / Published reports / ${report.ref}</div>${btn('‹ Back to reports','back-to-reports','link')}<div class="header-row"><h1>${report.title}</h1>${report.download?btn('Download PDF','download'):`${chip('View access only')}`}</div><p class="heading-copy">${report.site} · ${report.ref} · Revision ${report.rev} · Issued ${report.date}</p>${downloaded?`<div class="banner" role="status"><strong>Download started</strong>${filename} was sent to your browser.</div>`:''}<div class="report-view"><div class="pdf-paper"><div class="pdf-title"><span style="font-weight:750;font-size:13px;letter-spacing:.02em">TÜV Next</span><h2>${report.title}</h2><p>${report.ref} · Revision ${report.rev} · Sample issued report</p></div><h3>Inspection summary</h3><p>Scope and findings for ${report.site}.</p><p class="page-count">Page 1 of 12</p></div><aside class="panel details"><div class="header-row"><h3>Report details</h3>${chip('Published','success')}</div><dl><dt>File</dt><dd>${filename}</dd><dt>Site</dt><dd>${report.site}</dd><dt>Revision</dt><dd>${report.rev}</dd><dt>Issued</dt><dd>${report.date}</dd></dl><p class="download-note">${report.download?'PDF · 12 pages':'Your access allows viewing this report.'}</p></aside></div>`;
+    }
+    function downloadSampleReport(report) {
+      const lines = ['TUV Next - Sample published report', report.title, `${report.ref} - Revision ${report.rev}`, `Issued ${report.date}`, 'Demonstration document for design review'];
+      const pdfString = text => text.replace(/([\\()])/g, '\\$1');
+      const content = `BT /F1 16 Tf 54 760 Td ${lines.map((line, index)=>`${index?'0 -32 Td ':''}(${pdfString(line)}) Tj`).join('\n')} ET\n`;
+      const objects = [
+        '<< /Type /Catalog /Pages 2 0 R >>',
+        '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+        '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+        '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+        `<< /Length ${content.length} >>\nstream\n${content}endstream`,
+      ];
+      let pdf = '%PDF-1.4\n';
+      const offsets = objects.map((object,index)=>{const offset=pdf.length;pdf+=`${index+1} 0 obj\n${object}\nendobj\n`;return offset;});
+      const xref = pdf.length;
+      pdf += `xref\n0 6\n0000000000 65535 f \n${offsets.map(offset=>`${String(offset).padStart(10,'0')} 00000 n \n`).join('')}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+      const link = document.createElement('a');
+      link.href=`data:application/pdf;base64,${btoa(pdf)}`;
+      link.download=`${report.ref}_Rev${report.rev}.pdf`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+    }
+    function portal(a, b, panel, report = null, downloaded = false) {
+      return `<section class="portal" aria-label="Client portal wireframe" ${panel==='periods'?'data-period-picker':''}>${header()}<div class="content">${sidebar()}<main class="main">${report ? viewer(report,downloaded) : reportList(a,b,panel)}</main></div></section>`;
+    }
+    function mobile(platform, stage, retried = false) {
+      const ios = platform === 'iOS';
+      const title = stage==='browse'?'Browse checklist':'Distribution board label';
+      return `<section class="phone ${ios?'ios':'android'}" aria-label="${platform} field wireframe"><div class="statusbar"><span>${ios?'9:41':'9:30'}</span><span class="status-sim">${ios?'iOS':'Android'}</span></div><header class="phone-toolbar"><button type="button" data-action="mobile-browse">‹ ${stage==='browse'?'Checklist':'Browse checklist'}</button><span style="font-weight:750;font-size:13px;letter-spacing:.02em">TÜV Next</span></header><main class="phone-content"><div class="field-context"><span>JOB-0248 · Site A</span>${chip(stage==='browse'?'Offline':'Online',stage==='browse'?'warn':'success')}</div><div><h1>${title}</h1><p class="phone-intro">${stage==='browse'?'Electrical inspection · Visit 1':'Low-voltage installation · Item 4.2'}</p></div>${stage==='browse'?`<div class="mobile-card"><div class="mobile-row"><strong>Checklist progress</strong><span class="continued">18 of 26 answered</span></div><div class="progress-track"><span></span></div></div><div class="mobile-card resume-card"><div class="mobile-row"><strong>Continue where you left off</strong>${chip('Saved on device')}</div><p>Item 4.2 · Distribution board label</p>${btn('Resume item 4.2','mobile-item')}</div><div class="mobile-card"><div class="mobile-row"><h3>Checklist sections</h3>${chip('Open items only')}</div><div class="item-row mobile-row"><strong>Site readiness</strong><span class="continued">6/6</span></div><div class="item-row mobile-row"><strong>Low-voltage installation</strong><span class="continued">8/12</span></div><div class="item-row mobile-row"><strong>Testing and records</strong><span class="continued">4/8</span></div></div>`:`<div class="mobile-card"><div class="mobile-row"><strong>Inspection response</strong>${chip('Saved on device')}</div><h3>Satisfactory</h3><p>Board tag DB-L2 recorded against the site schedule.</p><div class="item-row mobile-row"><strong>Auditor guidance</strong><span class="continued">Available offline</span></div></div><div class="mobile-card"><div class="mobile-row"><h3>Evidence photos</h3><span class="continued">1 photo</span></div><strong>E-042 · Board label photo</strong><p>Linked to checklist item 4.2</p><div class="mobile-card ${retried?'':'error-card'}"><div class="mobile-row"><strong>${retried?'Photo synchronized':'Photo upload failed'}</strong>${chip(retried?'Synced':'Action needed',retried?'success':'error')}</div><p>${retried?'E-042 is attached to the synced checklist item.':'The original photo is saved on this device.'}</p>${retried?'':`<div class="retry-button">${btn('Retry photo upload','retry-photo','outline')}</div>`}</div></div><div class="mobile-card"><div class="mobile-row"><strong>Corrective action</strong><span class="continued">When applicable</span></div><p>Link the finding and evidence to this checklist item.</p></div>`}</main><footer class="phone-button-bar">${stage==='browse'?'<span class="phone-note">Draft is available on this device.</span>':`<div class="phone-nav">${btn('Browse checklist','mobile-browse','outline')}${btn('Continue','mobile-browse')}</div>`}</footer></section>`;
+    }
+    function label(code,text) { return `<div class="artboard-label"><span>${code}</span>${text}</div>`; }
+    function boardHeading(title,subtitle) { return `<header class="board-heading"><i></i><div><h1>${title}</h1><p>${subtitle}</p></div></header>`; }
+    function board() {
+      if(boardType==='auditor'){
+        const frames = ['Android','iOS'].flatMap(platform=>[
+          [`${platform} · Browse checklist`,mobile(platform,'browse')],
+          [`${platform} · Evidence retry`,mobile(platform,'item')],
+        ]);
+        return `<main id="wireframe-board" class="board mobile-board">${boardHeading('Auditor app','TÜV Next · Native field workflow inspired by the SUNRISE auditor PWA')}<div class="mobile-grid">${frames.map(([title,screen])=>`<section>${label('SCR-10 / SCR-25',title)}${screen}</section>`).join('')}</div></main>`;
+      }
+      const report = published[0];
+      const frames = [
+        ['Published reports',portal(siteB,freshPeriod,'')],
+        ['Switch site',portal(siteB,freshPeriod,'sites')],
+        ['Select reporting period',portal(siteA,freshPeriod,'periods')],
+        ['Filtered reports',portal(siteA,pickedPeriod,'')],
+        ['Open published report',portal(siteA,pickedPeriod,'',report,false)],
+        ['Download confirmation',portal(siteA,pickedPeriod,'',report,true)],
+      ];
+      return `<main id="wireframe-board" class="board">${boardHeading('Client portal · Published reports','TÜV Next · Switch sites, filter by issue date, view a revision and download its PDF')}<div class="screen-grid">${frames.map(([title,screen])=>`<section>${label('SCR-27',title)}${screen}</section>`).join('')}</div></main>`;
+    }
+    function render(focusAction) {
+      if (boardType) { app.innerHTML = board(); return; }
+      app.innerHTML = `<div class="preview-container"><header class="preview-tools"><h1><a href="../" style="color:inherit;text-decoration:none">TÜV Next</a> · Fictional demo</h1><div class="preview-tabs">${btn('Client portal','show-portal',state.view==='portal'?'active':'outline')}${btn('Android','show-android',state.view==='Android'?'active':'outline')}${btn('iOS','show-ios',state.view==='iOS'?'active':'outline')}</div></header>${state.view==='portal'?portal(state.site,state.period,state.panel,state.report,state.download):mobile(state.view,state.mobile,state.retry)}<p class="note">Sample records · Prototype for design review</p></div>`;
+      if(focusAction) app.querySelector(`[data-action="${focusAction}"]`)?.focus();
+    }
+    app.addEventListener('click',event=>{
+      if(boardType)return;
+      const action = event.target.closest('[data-action]')?.dataset.action;
+      if(!action)return;
+      let focusAction=action;
+      switch(action){
+        case 'show-portal': state.view='portal'; break;
+        case 'show-android': case 'show-ios':
+          state.view=action==='show-android'?'Android':'iOS';state.mobile='browse';state.retry=false;break;
+        case 'sites': case 'periods': state.panel=state.panel===action?'':action; break;
+        case 'site-a': case 'site-b': state.site=action==='site-a'?siteA:siteB;state.panel='';focusAction='sites';break;
+        case 'period-quarter': case 'period-all': state.period=action==='period-quarter'?pickedPeriod:freshPeriod;state.panel='';focusAction='periods';break;
+        case 'back-to-reports': focusAction=state.report?.ref==='EL-0248'?'report':`report-${state.report?.ref}`;state.report=false;state.download=false;break;
+        case 'download': downloadSampleReport(state.report);state.download=true;break;
+        case 'mobile-browse': state.mobile='browse';focusAction='mobile-item';break;
+        case 'mobile-item': state.mobile='item';focusAction='mobile-browse';break;
+        case 'retry-photo': state.retry=true;break;
+        default: if(action==='report'||action.startsWith('report-')){state.report=published.find(report=>report.ref===(action==='report'?'EL-0248':action.slice(7)));state.download=false;focusAction='back-to-reports';}
+      }
+      render(focusAction);
+    });
+    app.addEventListener('keydown',event=>{if(event.key==='Escape'&&state.panel){const control=state.panel;state.panel='';render(control);}});
+    render();
+  </script>
+</body>
+</html>
